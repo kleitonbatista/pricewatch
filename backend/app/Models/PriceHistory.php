@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 ])]
 class PriceHistory extends Model
 {
+    public $timestamps = false;
     protected function casts(): array
     {
         return ['price' => 'decimal:2', 'recorded_at' => 'date'];

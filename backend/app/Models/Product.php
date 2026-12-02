@@ -2,27 +2,32 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Queue\Monitor;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[fillable([
-    'url',
-    'store',
-    'name',
-    'image_url',
-    'current_price',
-    'in_stock',
-    'last_checkout_at',
-])]
 class Product extends Model
 {
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'url',
+        'store',
+        'name',
+        'image_url',
+        'current_price',
+        'in_stock',
+        'last_checked_at',
+    ];
+
     protected function casts(): array
     {
-        return ['current_price' => 'decimal:2',
+        return [
+            'current_price' => 'decimal:2',
             'in_stock' => 'boolean',
-            'last_checkout_at' => 'datetime',];
+            'last_checked_at' => 'datetime',
+        ];
     }
 
     public function monitors(): HasMany
@@ -37,7 +42,7 @@ class Product extends Model
             ->withTimestamps();
     }
 
-    public function priceHistoris(): HasMany
+    public function priceHistories(): HasMany
     {
         return $this->hasMany(PriceHistory::class)->orderBy('recorded_at', 'desc');
     }

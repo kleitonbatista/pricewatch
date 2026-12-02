@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 ])]
 class UserMonitor extends Model
 {
+    public $timestamps = false;
     protected function casts(): array
     {
         return ['target_price' => 'decimal:2', 'is_active' => 'boolean', 'notified_at' => 'datetime'];
