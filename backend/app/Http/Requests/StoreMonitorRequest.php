@@ -24,7 +24,7 @@ class StoreMonitorRequest extends FormRequest
     {
         return [
             'url' => ['required', 'url','max:2048'],
-            'name' => ['required', 'string', 'min:2', 'max:255'],
+            'name' => ['nullable', 'string', 'min:2', 'max:255'],
             'target_price' =>['required', 'numeric',  'min:0.01'],
             'current_price' =>['nullable', 'numeric',  'min:0.01'],
         ];
