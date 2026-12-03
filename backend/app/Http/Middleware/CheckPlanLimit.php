@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CheckPlanLimit
 {
-    private const FREE_PLAIN_LIMIT = 3;
+    private const FREE_PLAIN_LIMIT = 10;
 
     /**
      * Handle an incoming request.
